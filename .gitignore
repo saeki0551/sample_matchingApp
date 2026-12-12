@@ -36,3 +36,5 @@
 .env.production
 
 .env.amazons3
+
+vendor/bundle/
