@@ -38,7 +38,7 @@ class UsersController < ApplicationController
 
   def matching_users
     @matching_users= []
-    users = User.all
+    users = User.where(deleted_at: nil)
     current_user.likes.each do |like|
       if current_user.liked_users.find { |liked| liked.user_id == like.liked_user_id }
         @matching_users.push(users.find { |user| user.id == like.liked_user_id })
