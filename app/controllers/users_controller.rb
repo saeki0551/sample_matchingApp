@@ -38,14 +38,16 @@ class UsersController < ApplicationController
 
   def matching_users
     @matching_users= []
-    @matching_user_informations= []
-    users = User.where(deleted_at: nil)
-    user_informations = UserInformation.with_attached_image
+    # @matching_user_informations= []
+    # users = User.where(deleted_at: nil)
+    # user_informations = UserInformation.with_attached_image
+    users = User.where(deleted_at: nil).includes(user_information: { image_attachment: :blob })
     current_user.likes.each do |like|
       if current_user.liked_users.find { |liked| liked.user_id == like.liked_user_id }
-        user = users.find { |user| user.id == like.liked_user_id }
-        @matching_users.push(user)
-        @matching_user_informations.push(user_informations.find { |user_information| user_information.user_id == user.id })
+        # user = users.find { |user| user.id == like.liked_user_id }
+        # @matching_users.push(user)
+        # @matching_user_informations.push(user_informations.find { |user_information| user_information.user_id == user.id })
+        @matching_users.push(users.find { |user| user.id == like.liked_user_id })
       end
     end
   end
