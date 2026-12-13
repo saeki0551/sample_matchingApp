@@ -19,7 +19,7 @@ class LikesController < ApplicationController
       @like.destroy!
     rescue ActiveRecord::RecordNotFound => e
       logger.error e
-      return redirect_to users_path, flash: {alert: 'いいねが見つかりませんでした。'}
+      return redirect_to users_path, flash: {alert: '既にいいねが削除されています。'}
     end
     flash.now[:notice] = 'いいねを削除しました。'
   end
