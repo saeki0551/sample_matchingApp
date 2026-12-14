@@ -38,7 +38,7 @@ class UsersController < ApplicationController
 
   def matching_users
     @matching_users= []
-    users = User.where(deleted_at: nil).includes(user_information: { image_attachment: :blob })
+    users = User.where(deleted_at: nil).preload(user_information: { image_attachment: :blob })
     current_user.likes.each do |like|
       if current_user.liked_users.find { |liked| liked.user_id == like.liked_user_id }
         @matching_users.push(users.find { |user| user.id == like.liked_user_id })
