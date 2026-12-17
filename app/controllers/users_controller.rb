@@ -28,6 +28,16 @@ class UsersController < ApplicationController
     return redirect_to new_user_session_path, alert: 'ユーザーidが一致していません。'  unless @user.id == session[:ensure_user_id]
   end
 
+  def matching_users
+    @matching_users= []
+    users = User.where(deleted_at: nil).preload(user_information: { image_attachment: :blob })
+    current_user.likes.each do |like|
+      if current_user.liked_users.find { |liked| liked.user_id == like.liked_user_id }
+        @matching_users.push(users.find { |user| user.id == like.liked_user_id })
+      end
+    end
+  end
+
   private
 
     def user_params
