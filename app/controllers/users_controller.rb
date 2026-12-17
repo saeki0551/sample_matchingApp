@@ -10,18 +10,12 @@ class UsersController < ApplicationController
   end
 
   def destroy
-    ActiveRecord::Base.transaction do
+    begin
       user = User.find(params[:id])
       user.update!(deleted_at: DateTime.now)
-      current_user.likes.each do |like|
-        like.destroy!
-      end
-      current_user.liked_users.each do |liked|
-        liked.destroy!
-      end
     rescue ActiveRecord::RecordNotFound => e
-      # logger.error e
-      # return redirect_to users_path, alert: 'ユーザーidが一致しないため、退会ができません。'
+      logger.error e
+      return redirect_to users_path, alert: 'ユーザーidが一致しないため、退会ができません。'
     end
     session[:ensure_user_id] = user.id
     sign_out(user)
